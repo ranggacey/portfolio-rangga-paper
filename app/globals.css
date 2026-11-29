@@ -1,0 +1,871 @@
+/* ==========================================================================
+   Dokumen Kertas — Rangga Figo Hidayat
+   Tiga warna saja: kertas #f7f5ef, tinta #1d1a16, oxblood #6e2b26
+   (teks sekunder #57524a, hairline dari tinta).
+   Dua font saja: EB Garamond + JetBrains Mono.
+   ========================================================================== */
+
+:root {
+  --paper: #f7f5ef;
+  --ink: #1d1a16;
+  --ink-muted: #57524a;
+  --oxblood: #6e2b26;
+  --rule: rgba(29, 26, 22, 0.24);
+  --rule-strong: #1d1a16;
+  --rule-dotted: rgba(29, 26, 22, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: url("/paper-plaster.jpg");
+  background-size: 540px auto;
+  background-repeat: repeat;
+  color: var(--ink);
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.7;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--oxblood);
+  color: var(--paper);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--oxblood);
+}
+
+a:focus-visible {
+  outline: 1px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+/* ---------- Utilitas Mono ---------- */
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 400;
+}
+
+.mono-num {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  color: var(--oxblood);
+}
+
+/* ---------- Lembar Dokumen ---------- */
+
+.doc-sheet {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 56px 40px 88px;
+}
+
+/* ---------- Masthead (Letterhead) ---------- */
+
+.doc-masthead {
+  border-top: 3px solid var(--rule-strong);
+  padding-top: 4px;
+}
+
+.doc-masthead-inner {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 28px;
+  padding-bottom: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 32px;
+  align-items: end;
+}
+
+.doc-masthead-id {
+  min-width: 0;
+}
+
+.doc-masthead-aside {
+  justify-self: end;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.doc-masthead-photo {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1px solid var(--ink);
+  display: block;
+}
+
+.doc-name {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(40px, 5.4vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.doc-role {
+  margin-top: 8px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+.doc-masthead-meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  color: var(--ink-muted);
+  min-width: 0;
+}
+
+.doc-masthead-meta a {
+  text-transform: none;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: var(--ink);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.doc-masthead-meta a:hover {
+  color: var(--oxblood);
+}
+
+.doc-intro {
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+.doc-intro p {
+  font-size: 20px;
+  line-height: 1.65;
+  max-width: 60ch;
+  color: var(--ink);
+}
+
+/* ---------- Masthead Kecil (Halaman Tulisan) ---------- */
+
+.doc-subhead {
+  border-top: 3px solid var(--rule-strong);
+  padding-top: 4px;
+  margin-bottom: 48px;
+}
+
+.doc-subhead-inner {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.doc-subhead-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.doc-subhead-brand:hover {
+  color: var(--oxblood);
+  text-decoration: underline;
+}
+
+.doc-subhead-nav {
+  display: flex;
+  gap: 24px;
+  align-items: baseline;
+}
+
+/* ---------- Daftar Isi ---------- */
+
+.doc-toc {
+  border-top: 1px solid var(--rule);
+  padding: 28px 0 56px;
+}
+
+.doc-toc-title {
+  margin-bottom: 18px;
+  color: var(--ink-muted);
+  letter-spacing: 0.24em;
+}
+
+.doc-toc-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doc-toc-row a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  text-decoration: none;
+  padding: 3px 0;
+}
+
+.doc-toc-row a:hover .doc-toc-label,
+.doc-toc-row a:focus-visible .doc-toc-label {
+  color: var(--oxblood);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.doc-toc-num {
+  flex-shrink: 0;
+  width: 26px;
+}
+
+.doc-toc-label {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.doc-toc-leader {
+  flex: 1;
+  min-width: 16px;
+  border-bottom: 1px dotted var(--rule-dotted);
+  transform: translateY(-4px);
+}
+
+.doc-toc-tag {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  letter-spacing: 0.16em;
+}
+
+/* ---------- Section Grid (160px Margin + 1fr Konten) ---------- */
+
+.doc-section {
+  border-top: 1px solid var(--rule);
+  padding: 48px 0 56px;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: start;
+}
+
+.doc-margin {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.doc-margin-sec {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--oxblood);
+}
+
+.doc-margin-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+
+.doc-content {
+  min-width: 0;
+}
+
+.doc-h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+.doc-p {
+  max-width: 62ch;
+  color: var(--ink);
+}
+
+.doc-p + .doc-p {
+  margin-top: 16px;
+}
+
+.doc-muted {
+  color: var(--ink-muted);
+}
+
+/* ---------- Fakta (Tentang) ---------- */
+
+.doc-facts {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.doc-fact-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-fact-row dt {
+  color: var(--ink-muted);
+}
+
+.doc-fact-row dd {
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+/* ---------- Entri Bertumpuk (Sekarang & Prinsip) ---------- */
+
+.doc-stack {
+  border-top: 1px solid var(--rule);
+}
+
+.doc-entry {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-entry h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.doc-entry p {
+  max-width: 62ch;
+  color: var(--ink-muted);
+}
+
+.doc-principle {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-principle h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.doc-principle p {
+  max-width: 60ch;
+  color: var(--ink-muted);
+}
+
+/* ---------- Proyek (Tanpa Kartu) ---------- */
+
+.doc-project {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 24px 0;
+}
+
+.doc-project h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.doc-project-meta {
+  margin-top: 6px;
+  color: var(--ink-muted);
+  letter-spacing: 0.16em;
+}
+
+.doc-project-desc {
+  margin-top: 14px;
+  max-width: 60ch;
+  color: var(--ink);
+}
+
+.doc-project-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 19px;
+}
+
+.doc-note {
+  margin-top: 18px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+/* ---------- Pengalaman (Ledger + Sertifikasi) ---------- */
+
+.doc-ledger {
+  border-top: 1px solid var(--rule);
+}
+
+.doc-ledger-row {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-ledger-date {
+  color: var(--ink-muted);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.doc-ledger-body h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.doc-ledger-org {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.doc-ledger-body p {
+  margin-top: 6px;
+  max-width: 58ch;
+  color: var(--ink-muted);
+}
+
+.doc-sublabel {
+  margin-top: 36px;
+  margin-bottom: 14px;
+  color: var(--ink-muted);
+  letter-spacing: 0.24em;
+}
+
+.doc-certs {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.doc-certs li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.doc-cert-name {
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.doc-cert-date {
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Keahlian (Glosarium) ---------- */
+
+.doc-glossary {
+  margin-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.doc-glossary-row {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 20px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-glossary-row dt {
+  color: var(--ink-muted);
+}
+
+.doc-glossary-row dd {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* ---------- Tulisan (Daftar Bernomor) ---------- */
+
+.doc-posts {
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.doc-post-item {
+  border-bottom: 1px solid var(--rule);
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.doc-post-body h2,
+.doc-post-body h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.doc-post-body h2 a,
+.doc-post-body h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.doc-post-body p {
+  margin-top: 6px;
+  max-width: 60ch;
+  color: var(--ink-muted);
+}
+
+.doc-post-date {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-muted);
+}
+
+.doc-posts-more {
+  margin-top: 18px;
+}
+
+/* ---------- Kontak (Daftar Tautan Mono, Tanpa Tombol) ---------- */
+
+.doc-contact-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.doc-contact-list li {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-contact-label {
+  color: var(--ink-muted);
+}
+
+.doc-contact-link {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  word-break: break-word;
+}
+
+/* ---------- Kolofon ---------- */
+
+.doc-colophon {
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.doc-colophon-text {
+  color: var(--ink-muted);
+  letter-spacing: 0.14em;
+  max-width: 66ch;
+}
+
+.doc-monogram {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--oxblood);
+  flex-shrink: 0;
+}
+
+/* ---------- Halaman Artikel (/tulisan/[slug]) ---------- */
+
+.doc-article-header {
+  max-width: 68ch;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.doc-article-back {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.doc-article-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.doc-article-date {
+  margin-top: 14px;
+  color: var(--ink-muted);
+}
+
+.doc-prose {
+  max-width: 64ch;
+  padding: 36px 0 56px;
+  font-size: 19px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.doc-prose p + p {
+  margin-top: 18px;
+}
+
+.doc-prose h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 27px;
+  line-height: 1.25;
+  margin-top: 38px;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.doc-prose ul {
+  margin: 18px 0;
+  padding-left: 24px;
+}
+
+.doc-prose li + li {
+  margin-top: 8px;
+}
+
+.doc-prose strong {
+  font-weight: 600;
+}
+
+.doc-prose code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+  padding: 1px 4px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- Responsif ---------- */
+
+@media (max-width: 900px) {
+  .doc-masthead-inner {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    column-gap: 0;
+  }
+
+  .doc-masthead-aside {
+    justify-self: stretch;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .doc-masthead-meta {
+    flex: 1 1 auto;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .doc-masthead-photo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .doc-section {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+    padding: 38px 0 44px;
+  }
+
+  .doc-margin {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 12px;
+    padding-top: 0;
+  }
+
+  .doc-ledger-row,
+  .doc-glossary-row,
+  .doc-fact-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .doc-ledger-date {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+
+  .doc-sheet {
+    padding: 32px 20px 64px;
+  }
+
+  .doc-name {
+    font-size: 40px;
+  }
+
+  .doc-role {
+    font-size: 20px;
+  }
+
+  .doc-intro p {
+    font-size: 18px;
+  }
+
+  .doc-h2 {
+    font-size: 26px;
+  }
+
+  .doc-toc-label {
+    font-size: 18px;
+  }
+
+  .doc-toc-tag {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .doc-certs li {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .doc-certs .doc-toc-leader {
+    display: none;
+  }
+
+  .doc-cert-name {
+    width: 100%;
+  }
+
+  .doc-principle,
+  .doc-post-item {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .doc-contact-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .doc-colophon {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
