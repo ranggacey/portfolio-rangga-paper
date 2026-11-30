@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
+    host: "https://ranggafigo.blog",
     sitemap: "https://ranggafigo.blog/sitemap.xml",
   };
 }

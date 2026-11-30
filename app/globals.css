@@ -443,6 +443,10 @@ figure {
   padding: 24px 0;
 }
 
+.doc-project + .doc-project {
+  border-top: none;
+}
+
 .doc-project h3 {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 500;
@@ -464,9 +468,27 @@ figure {
 }
 
 .doc-project-link {
-  display: inline-block;
-  margin-top: 14px;
-  font-size: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.doc-project-link:hover,
+.doc-project-link:focus-visible {
+  background-color: var(--oxblood);
+  border-color: var(--oxblood);
+  color: var(--paper);
 }
 
 .doc-note {
@@ -624,33 +646,44 @@ figure {
   margin-top: 18px;
 }
 
-/* ---------- Kontak (Daftar Tautan Mono, Tanpa Tombol) ---------- */
+/* ---------- Kontak (Deretan Ikon & Label Horizontal) ---------- */
 
 .doc-contact-list {
   list-style: none;
-  padding: 0;
+  padding: 18px 0;
   margin-top: 24px;
   border-top: 1px solid var(--rule);
-}
-
-.doc-contact-list li {
-  display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 16px;
-  align-items: baseline;
-  padding: 13px 0;
   border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
 }
 
-.doc-contact-label {
-  color: var(--ink-muted);
+.doc-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 4px 0;
 }
 
-.doc-contact-link {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 12.5px;
-  letter-spacing: 0.08em;
-  word-break: break-word;
+.doc-contact-item:hover,
+.doc-contact-item:focus-visible {
+  color: var(--oxblood);
+}
+
+.doc-contact-item:hover .mono,
+.doc-contact-item:focus-visible .mono {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.doc-contact-icon {
+  flex-shrink: 0;
+  display: block;
 }
 
 /* ---------- Kolofon ---------- */
@@ -856,11 +889,6 @@ figure {
   .doc-post-item {
     grid-template-columns: 34px minmax(0, 1fr);
     gap: 10px;
-  }
-
-  .doc-contact-list li {
-    grid-template-columns: 1fr;
-    gap: 4px;
   }
 
   .doc-colophon {

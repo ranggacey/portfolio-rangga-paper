@@ -18,9 +18,9 @@ export const SITE_NAME = "Rangga Figo Hidayat";
 
 /** Deskripsi unik per halaman utama — bukan kalimat generik "developer inovatif". */
 const DESCRIPTION =
-  "Rangga Figo Hidayat — Web Developer lulusan Teknik Informatika " +
-  "Universitas Semarang. Membangun website cepat dan rapi dengan Next.js, React, " +
-  "TypeScript, Laravel, dan database MySQL, PostgreSQL, MongoDB. Berbasis di Demak, Jawa Tengah.";
+  "Rangga Figo Hidayat — Web Developer, fresh graduate Teknik Informatika " +
+  "Universitas Semarang (USM). Fokus membangun aplikasi web yang cepat, responsif, " +
+  "simpel, dan rapi dengan Next.js, React, TypeScript, Laravel, MySQL, PostgreSQL, dan MongoDB.";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -29,29 +29,47 @@ export const siteMetadata: Metadata = {
     template: "%s | Rangga Figo Hidayat",
   },
   description: DESCRIPTION,
+  applicationName: SITE_NAME,
   authors: [{ name: "Rangga Figo Hidayat", url: SITE_URL }],
   creator: "Rangga Figo Hidayat",
+  publisher: "Rangga Figo Hidayat",
+  category: "technology",
   keywords: [
     "Rangga Figo Hidayat",
     "Web Developer",
     "Web Developer Demak",
     "Web Developer Semarang",
+    "Frontend Developer",
+    "Fullstack Web Developer",
     "Next.js",
     "React",
     "TypeScript",
     "Laravel",
     "Portfolio Developer Indonesia",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   alternates: {
     canonical: `${SITE_URL}/`,
   },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "id_ID",
     url: SITE_URL,
     siteName: SITE_NAME,
     title: "Rangga Figo Hidayat — Web Developer",
     description: DESCRIPTION,
+    firstName: "Rangga Figo",
+    lastName: "Hidayat",
     images: [
       {
         url: "/og-image.png",
@@ -70,30 +88,38 @@ export const siteMetadata: Metadata = {
 };
 
 /**
- * schema.org Person — identitas yang bisa dikutip AI search (ChatGPT, Perplexity,
- * Google AI Overviews). Tanpa LinkedIn: URL itu tidak diketahui, jangan ditambahkan.
+ * schema.org Person — identitas terverifikasi yang dapat dibaca Google & AI search.
  */
 export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: "Rangga Figo Hidayat",
   jobTitle: "Web Developer",
   description: DESCRIPTION,
   url: SITE_URL,
-  email: "ranggadanceyong@gmail.com",
+  image: `${SITE_URL}/rangga-foto.jpg`,
+  email: "mailto:ranggadanceyong@gmail.com",
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Universitas Semarang",
+  },
+  worksFor: {
+    "@type": "Organization",
+    name: "PT Semarang Autocomp Manufacturing Indonesia",
   },
   knowsAbout: [
     "Next.js",
     "React",
     "TypeScript",
+    "JavaScript",
+    "Tailwind CSS",
     "Laravel",
     "PHP",
     "MySQL",
     "PostgreSQL",
     "MongoDB",
+    "REST API",
   ],
   address: {
     "@type": "PostalAddress",
@@ -101,7 +127,46 @@ export const personJsonLd = {
     addressRegion: "Jawa Tengah",
     addressCountry: "ID",
   },
-  sameAs: ["https://github.com/ranggacey", SITE_URL],
+  sameAs: [
+    "https://github.com/ranggacey",
+    "https://www.linkedin.com/in/rangga-figo-hidayat-861b74332",
+    SITE_URL,
+  ],
+};
+
+/**
+ * schema.org ProfilePage — struktur halaman profil yang direkomendasikan Google Search.
+ */
+export const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/#profilepage`,
+  url: `${SITE_URL}/`,
+  name: "Rangga Figo Hidayat — Web Developer",
+  inLanguage: "id",
+  mainEntity: {
+    "@id": `${SITE_URL}/#person`,
+  },
+  hasPart: [
+    {
+      "@type": "WebApplication",
+      name: "Stok Gudang",
+      url: "https://stokgudang.ranggafigo.blog",
+      applicationCategory: "BusinessApplication",
+      description:
+        "Aplikasi manajemen stok gudang berbasis web untuk mencatat barang masuk-keluar dan memantau ketersediaan stok secara real-time.",
+      author: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "WebApplication",
+      name: "Presensi Magang",
+      url: "https://presensi.ranggafigo.blog",
+      applicationCategory: "BusinessApplication",
+      description:
+        "Sistem presensi magang berbasis pengenalan wajah (face-api.js) untuk mendigitalisasi absensi manual.",
+      author: { "@id": `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 /**
@@ -111,12 +176,11 @@ export const personJsonLd = {
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
   name: "Rangga Figo Hidayat",
   url: `${SITE_URL}/`,
   inLanguage: "id",
   author: {
-    "@type": "Person",
-    name: "Rangga Figo Hidayat",
-    url: SITE_URL,
+    "@id": `${SITE_URL}/#person`,
   },
 };

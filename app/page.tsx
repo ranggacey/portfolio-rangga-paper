@@ -1,8 +1,12 @@
-import Link from "next/link";
-import { hero, about, now, principles, skillsIntro } from "../lib/content";
-import { getAllPosts } from "../lib/posts";
+import { hero, about, skillsIntro } from "../lib/content";
 
 const TIMELINE = [
+  {
+    date: "Nov 2026 – Sekarang",
+    role: "Magang IT & Web Developer",
+    org: "PT Semarang Autocomp Manufacturing Indonesia",
+    desc: "MagangHub Batch 3. Belajar SQL Server, PostgreSQL, dan MySQL sambil membangun website perusahaan.",
+  },
   {
     date: "Agu 2026 – Okt 2026",
     role: "Web Developer",
@@ -55,58 +59,43 @@ const SKILL_GROUPS = [
   },
 ];
 
-const MONTHS = [
-  "Januari",
-  "Februari",
-  "Maret",
-  "April",
-  "Mei",
-  "Juni",
-  "Juli",
-  "Agustus",
-  "September",
-  "Oktober",
-  "November",
-  "Desember",
+const PROJECTS = [
+  {
+    title: "Stok Gudang",
+    meta: "2026 · Next.js · React · Tailwind CSS · MongoDB",
+    desc: "Aplikasi manajemen stok gudang berbasis web untuk mencatat barang masuk-keluar dan memantau ketersediaan stok secara real-time.",
+    href: "https://stokgudang.ranggafigo.blog",
+  },
+  {
+    title: "Presensi Magang",
+    meta: "2025 · Next.js · face-api.js · MongoDB",
+    desc: "Sistem presensi magang berbasis pengenalan wajah (face-api.js) untuk mendigitalisasi absensi manual.",
+    href: "https://presensi.ranggafigo.blog",
+  },
 ];
 
-function formatDate(iso: string) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
-}
-
 export default function Home() {
-  const posts = getAllPosts();
-
   const toc = [
     { num: "01", title: "Tentang", tag: "Profil", href: "#tentang" },
-    { num: "02", title: "Sekarang", tag: "Kini", href: "#sekarang" },
+    {
+      num: "02",
+      title: "Proyek",
+      tag: `${PROJECTS.length} proyek`,
+      href: "#proyek",
+    },
     {
       num: "03",
-      title: "Prinsip Kerja",
-      tag: `${principles.length} prinsip`,
-      href: "#prinsip",
-    },
-    { num: "04", title: "Proyek", tag: "1 proyek", href: "#proyek" },
-    {
-      num: "05",
-      title: "Pengalaman",
-      tag: `${TIMELINE.length} tempat kerja`,
-      href: "#pengalaman",
-    },
-    {
-      num: "06",
       title: "Keahlian",
       tag: `${SKILL_GROUPS.length} kelompok`,
       href: "#keahlian",
     },
     {
-      num: "07",
-      title: "Tulisan",
-      tag: `${posts.length} tulisan`,
-      href: "#tulisan",
+      num: "04",
+      title: "Pengalaman",
+      tag: `${TIMELINE.length} tempat kerja`,
+      href: "#pengalaman",
     },
-    { num: "08", title: "Kontak", tag: "Tautan", href: "#kontak" },
+    { num: "05", title: "Kontak", tag: "Tautan", href: "#kontak" },
   ];
 
   return (
@@ -152,6 +141,8 @@ export default function Home() {
               alt="Rangga Figo Hidayat"
               width={120}
               height={120}
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
         </div>
@@ -215,81 +206,58 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- § 02 SEKARANG ---------- */}
-      <section className="doc-section" id="sekarang">
-        <div className="doc-margin">
-          <span className="doc-margin-sec">§ 02</span>
-          <span className="doc-margin-label">Sekarang</span>
-        </div>
-        <div className="doc-content">
-          <h2 className="doc-h2">{now.heading}</h2>
-          <div className="doc-stack">
-            {now.items.map((item) => (
-              <div className="doc-entry" key={item.title}>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- § 03 PRINSIP KERJA ---------- */}
-      <section className="doc-section" id="prinsip">
-        <div className="doc-margin">
-          <span className="doc-margin-sec">§ 03</span>
-          <span className="doc-margin-label">Prinsip Kerja</span>
-        </div>
-        <div className="doc-content">
-          <h2 className="doc-h2">Prinsip kerja.</h2>
-          <div className="doc-stack">
-            {principles.map((pr, idx) => (
-              <div className="doc-principle" key={pr.title}>
-                <span className="mono-num">{idx + 1}.</span>
-                <div>
-                  <h3>{pr.title}</h3>
-                  <p>{pr.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- § 04 PROYEK ---------- */}
+      {/* ---------- § 02 PROYEK ---------- */}
       <section className="doc-section" id="proyek">
         <div className="doc-margin">
-          <span className="doc-margin-sec">§ 04</span>
+          <span className="doc-margin-sec">§ 02</span>
           <span className="doc-margin-label">Proyek</span>
         </div>
         <div className="doc-content">
-          <h2 className="doc-h2">Satu proyek yang bisa dibuka.</h2>
-          <div className="doc-project">
-            <h3>Presensi Magang</h3>
-            <p className="doc-project-meta mono">
-              2025 · Next.js · face-api.js · MongoDB
-            </p>
-            <p className="doc-project-desc">
-              Sistem presensi magang berbasis pengenalan wajah (face-api.js)
-              untuk mendigitalisasi absensi manual.
-            </p>
-            <a
-              className="doc-project-link"
-              href="https://presensi.ranggafigo.blog"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Buka presensi.ranggafigo.blog ↗
-            </a>
-          </div>
+          <h2 className="doc-h2">Proyek yang bisa dibuka.</h2>
+          {PROJECTS.map((project) => (
+            <div className="doc-project" key={project.title}>
+              <h3>{project.title}</h3>
+              <p className="doc-project-meta mono">{project.meta}</p>
+              <p className="doc-project-desc">{project.desc}</p>
+              <a
+                className="doc-project-link"
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Buka ${project.title}`}
+              >
+                Buka ↗
+              </a>
+            </div>
+          ))}
           <p className="doc-note">Proyek lainnya nanti saya isi sendiri.</p>
         </div>
       </section>
 
-      {/* ---------- § 05 PENGALAMAN ---------- */}
+      {/* ---------- § 03 KEAHLIAN ---------- */}
+      <section className="doc-section" id="keahlian">
+        <div className="doc-margin">
+          <span className="doc-margin-sec">§ 03</span>
+          <span className="doc-margin-label">Keahlian</span>
+        </div>
+        <div className="doc-content">
+          <h2 className="doc-h2">Tools yang saya pakai tiap hari.</h2>
+          <p className="doc-p">{skillsIntro}</p>
+          <dl className="doc-glossary">
+            {SKILL_GROUPS.map((g) => (
+              <div className="doc-glossary-row" key={g.label}>
+                <dt className="mono">{g.label}</dt>
+                <dd>{g.items.join(" · ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* ---------- § 04 PENGALAMAN ---------- */}
       <section className="doc-section" id="pengalaman">
         <div className="doc-margin">
-          <span className="doc-margin-sec">§ 05</span>
+          <span className="doc-margin-sec">§ 04</span>
           <span className="doc-margin-label">Pengalaman</span>
         </div>
         <div className="doc-content">
@@ -322,65 +290,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- § 06 KEAHLIAN ---------- */}
-      <section className="doc-section" id="keahlian">
-        <div className="doc-margin">
-          <span className="doc-margin-sec">§ 06</span>
-          <span className="doc-margin-label">Keahlian</span>
-        </div>
-        <div className="doc-content">
-          <h2 className="doc-h2">Tools yang saya pakai tiap hari.</h2>
-          <p className="doc-p">{skillsIntro}</p>
-          <dl className="doc-glossary">
-            {SKILL_GROUPS.map((g) => (
-              <div className="doc-glossary-row" key={g.label}>
-                <dt className="mono">{g.label}</dt>
-                <dd>{g.items.join(" · ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* ---------- § 07 TULISAN ---------- */}
-      <section className="doc-section" id="tulisan">
-        <div className="doc-margin">
-          <span className="doc-margin-sec">§ 07</span>
-          <span className="doc-margin-label">Tulisan</span>
-        </div>
-        <div className="doc-content">
-          <h2 className="doc-h2">Catatan dari kerjaan.</h2>
-          <p className="doc-p doc-muted">
-            Tulisan pendek soal hal yang saya kerjakan dan pelajari.
-          </p>
-          <ol className="doc-posts">
-            {posts.map((p, idx) => (
-              <li className="doc-post-item" key={p.slug}>
-                <span className="mono-num">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <div className="doc-post-body">
-                  <h3>
-                    <Link href={`/tulisan/${p.slug}`}>{p.title}</Link>
-                  </h3>
-                  <p>{p.description}</p>
-                  <span className="doc-post-date mono">
-                    {formatDate(p.date)}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="doc-posts-more">
-            <Link href="/tulisan">Lihat arsip tulisan →</Link>
-          </p>
-        </div>
-      </section>
-
-      {/* ---------- § 08 KONTAK ---------- */}
+      {/* ---------- § 05 KONTAK ---------- */}
       <section className="doc-section" id="kontak">
         <div className="doc-margin">
-          <span className="doc-margin-sec">§ 08</span>
+          <span className="doc-margin-sec">§ 05</span>
           <span className="doc-margin-label">Kontak</span>
         </div>
         <div className="doc-content">
@@ -391,56 +304,135 @@ export default function Home() {
           </p>
           <ul className="doc-contact-list">
             <li>
-              <span className="doc-contact-label mono">Email</span>
               <a
-                className="doc-contact-link"
+                className="doc-contact-item"
                 href="mailto:ranggadanceyong@gmail.com"
+                aria-label="Email"
               >
-                ranggadanceyong@gmail.com
+                <svg
+                  className="doc-contact-icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span className="mono">Email</span>
               </a>
             </li>
             <li>
-              <span className="doc-contact-label mono">WhatsApp</span>
               <a
-                className="doc-contact-link"
+                className="doc-contact-item"
                 href="https://wa.me/6287821589222"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="WhatsApp"
               >
-                0878-2158-9222
+                <svg
+                  className="doc-contact-icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                  <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                </svg>
+                <span className="mono">WhatsApp</span>
               </a>
             </li>
             <li>
-              <span className="doc-contact-label mono">GitHub</span>
               <a
-                className="doc-contact-link"
+                className="doc-contact-item"
                 href="https://github.com/ranggacey"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub"
               >
-                github.com/ranggacey
+                <svg
+                  className="doc-contact-icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                <span className="mono">GitHub</span>
               </a>
             </li>
             <li>
-              <span className="doc-contact-label mono">LinkedIn</span>
               <a
-                className="doc-contact-link"
+                className="doc-contact-item"
                 href="https://www.linkedin.com/in/rangga-figo-hidayat-861b74332"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn"
               >
-                linkedin.com/in/rangga-figo-hidayat-861b74332
+                <svg
+                  className="doc-contact-icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect width="4" height="12" x="2" y="9" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+                <span className="mono">LinkedIn</span>
               </a>
             </li>
             <li>
-              <span className="doc-contact-label mono">CV</span>
               <a
-                className="doc-contact-link"
+                className="doc-contact-item"
                 href="/CV-Rangga-Figo-Hidayat.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="CV"
               >
-                Lihat CV
+                <svg
+                  className="doc-contact-icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="M10 9H8" />
+                  <path d="M16 13H8" />
+                  <path d="M16 17H8" />
+                </svg>
+                <span className="mono">CV</span>
               </a>
             </li>
           </ul>
@@ -450,8 +442,7 @@ export default function Home() {
       {/* ---------- KOLOFON ---------- */}
       <footer className="doc-colophon">
         <p className="doc-colophon-text mono">
-          Ditetak dengan EB Garamond &amp; JetBrains Mono di atas kertas. © 2026
-          Rangga Figo Hidayat — Demak, Jawa Tengah.
+          © 2026 Rangga Figo Hidayat — Demak, Jawa Tengah.
         </p>
         <span className="doc-monogram" aria-hidden="true">
           RF
