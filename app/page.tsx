@@ -8,6 +8,12 @@ const TIMELINE = [
     desc: "MagangHub Batch 3. Mendalami pengembangan web dengan Laravel serta pengelolaan database SQL Server, PostgreSQL, dan MySQL.",
   },
   {
+    date: "2024 – Sekarang",
+    role: "Web Developer (Freelance)",
+    org: "Independen",
+    desc: "Mengerjakan pembuatan website dari awal, perombakan tampilan (redesign), optimasi performa & SEO, serta pengembangan landing page maupun sistem CMS sesuai kebutuhan klien.",
+  },
+  {
     date: "Apr 2025 – Mei 2025",
     role: "Frontend Web Developer (Freelance)",
     org: "Wiro Coffee, Kab. Semarang",
@@ -92,7 +98,7 @@ export default function Home() {
     {
       num: "04",
       title: "Pengalaman",
-      tag: `${TIMELINE.length} tempat kerja`,
+      tag: `${TIMELINE.length} pengalaman`,
       href: "#pengalaman",
     },
     { num: "05", title: "Kontak", tag: "Tautan", href: "#kontak" },
