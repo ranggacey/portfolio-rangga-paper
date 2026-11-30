@@ -15,10 +15,9 @@ export const hero = {
 };
 
 export const about = {
-  heading: "Developer yang peduli sama hasil akhir.",
+  heading: "Latar belakang.",
   paragraphs: [
-    "Saya lulusan S1 Teknik Informatika Universitas Semarang, IPK 3.81. Saya belajar koding dengan cara membangun: magang di BRIDA Kota Semarang, freelance untuk Wiro Coffee, lalu kerja di BRIDA — mengurus website PPID dari frontend, backend, sampai database.",
-    "Saya paling senang mengerjakan aplikasi yang dipakai orang tiap hari. Bukan demo yang cuma bagus di screenshot, tapi sistem yang tetap jalan waktu dipakai banyak orang: presensi yang dicatat sekali hadap kamera, stok gudang yang terpantau real-time, turnamen yang bracketnya jalan sendiri.",
+    "Saya lulusan S1 Teknik Informatika Universitas Semarang dan seorang web developer yang fokus pada UI/UX serta pengalaman pengguna yang cepat dan nyaman. Selain membangun beberapa proyek web seperti sistem presensi dan manajemen stok gudang, saya pernah magang di BRIDA Kota Semarang, mengerjakan proyek freelance untuk Wiro Coffee beserta beberapa proyek web lainnya, dan kini menjadi peserta MagangHub di PT Semarang Autocomp Manufacturing Indonesia (PT SAMI).",
   ],
 };
 
