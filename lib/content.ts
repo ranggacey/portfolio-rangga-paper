@@ -18,8 +18,6 @@ export const about = {
   heading: "Latar belakang.",
   paragraphs: [
     "Saya lulusan S1 Teknik Informatika Universitas Semarang dan seorang web developer yang fokus pada UI/UX serta pengalaman pengguna yang cepat dan nyaman. Selain membangun beberapa proyek web seperti sistem presensi dan manajemen stok gudang, saya pernah magang di BRIDA Kota Semarang, mengerjakan proyek freelance untuk Wiro Coffee beserta beberapa proyek web lainnya, dan kini menjadi peserta MagangHub di PT Semarang Autocomp Manufacturing Indonesia (PT SAMI).",
+    "Di luar pengembangan web, saya juga sedang mendalami Machine Learning, khususnya eksperimen training dan fine-tuning model Generative AI.",
   ],
 };
-
-export const skillsIntro =
-  "Ini peralatan yang saya pakai tiap hari. Saya tidak mengoleksi tools — tiap item di bawah ini ada karena pernah saya pakai menyelesaikan kerjaan nyata, dari landing page sampai sistem internal instansi.";

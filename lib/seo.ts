@@ -158,6 +158,14 @@ export const profilePageJsonLd = {
       author: { "@id": `${SITE_URL}/#person` },
     },
     {
+      "@type": "SoftwareSourceCode",
+      name: "Manhwa Style LoRA",
+      url: "https://huggingface.co/ranggacey/manhwa-style-lora-sd35",
+      description:
+        "Model LoRA kustom untuk Stable Diffusion 3.5 Large guna menghasilkan ilustrasi bergaya webtoon dengan warna flat, garis luar hitam tegas, dan bayangan cel-shading.",
+      author: { "@id": `${SITE_URL}/#person` },
+    },
+    {
       "@type": "WebApplication",
       name: "Presensi Magang",
       url: "https://presensi.ranggafigo.blog",

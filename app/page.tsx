@@ -1,17 +1,11 @@
-import { hero, about, skillsIntro } from "../lib/content";
+import { hero, about } from "../lib/content";
 
 const TIMELINE = [
   {
     date: "Nov 2026 – Sekarang",
     role: "Magang IT & Web Developer",
     org: "PT Semarang Autocomp Manufacturing Indonesia",
-    desc: "MagangHub Batch 3. Belajar SQL Server, PostgreSQL, dan MySQL sambil membangun website perusahaan.",
-  },
-  {
-    date: "Agu 2026 – Okt 2026",
-    role: "Web Developer",
-    org: "BRIDA Kota Semarang",
-    desc: "Mengembangkan dan memelihara website PPID BRIDA: penyesuaian frontend, pengembangan backend, dan pengelolaan database.",
+    desc: "MagangHub Batch 3. Mendalami pengembangan web dengan Laravel serta pengelolaan database SQL Server, PostgreSQL, dan MySQL.",
   },
   {
     date: "Apr 2025 – Mei 2025",
@@ -65,6 +59,12 @@ const PROJECTS = [
     meta: "2026 · Next.js · React · Tailwind CSS · MongoDB",
     desc: "Aplikasi manajemen stok gudang berbasis web untuk mencatat barang masuk-keluar dan memantau ketersediaan stok secara real-time.",
     href: "https://stokgudang.ranggafigo.blog",
+  },
+  {
+    title: "Manhwa Style LoRA",
+    meta: "2026 · Stable Diffusion 3.5 Large · Kohya · Hugging Face",
+    desc: "Model LoRA kustom untuk Stable Diffusion 3.5 Large guna menghasilkan ilustrasi bergaya webtoon dengan warna flat, garis luar hitam tegas, dan bayangan cel-shading.",
+    href: "https://huggingface.co/ranggacey/manhwa-style-lora-sd35",
   },
   {
     title: "Presensi Magang",
@@ -181,28 +181,6 @@ export default function Home() {
               {p}
             </p>
           ))}
-          <dl className="doc-facts">
-            <div className="doc-fact-row">
-              <dt className="mono">Domisili</dt>
-              <dd>Demak, Jawa Tengah</dd>
-            </div>
-            <div className="doc-fact-row">
-              <dt className="mono">Pendidikan</dt>
-              <dd>S1 Teknik Informatika, Universitas Semarang</dd>
-            </div>
-            <div className="doc-fact-row">
-              <dt className="mono">Email</dt>
-              <dd>
-                <a href="mailto:ranggadanceyong@gmail.com">
-                  ranggadanceyong@gmail.com
-                </a>
-              </dd>
-            </div>
-            <div className="doc-fact-row">
-              <dt className="mono">Telepon</dt>
-              <dd>0878-2158-9222</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
@@ -230,7 +208,6 @@ export default function Home() {
               </a>
             </div>
           ))}
-          <p className="doc-note">Proyek lainnya nanti saya isi sendiri.</p>
         </div>
       </section>
 
@@ -241,8 +218,7 @@ export default function Home() {
           <span className="doc-margin-label">Keahlian</span>
         </div>
         <div className="doc-content">
-          <h2 className="doc-h2">Tools yang saya pakai tiap hari.</h2>
-          <p className="doc-p">{skillsIntro}</p>
+          <h2 className="doc-h2">Tools.</h2>
           <dl className="doc-glossary">
             {SKILL_GROUPS.map((g) => (
               <div className="doc-glossary-row" key={g.label}>
