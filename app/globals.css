@@ -29,7 +29,7 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: url("/paper-plaster.jpg");
+  background-image: url("/paper-plaster.webp");
   background-size: 540px auto;
   background-repeat: repeat;
   color: var(--ink);

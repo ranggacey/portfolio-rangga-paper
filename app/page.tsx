@@ -143,7 +143,7 @@ export default function Home() {
             </div>
             <img
               className="doc-masthead-photo"
-              src="/rangga-foto.jpg"
+              src="/rangga-foto.webp"
               alt="Rangga Figo Hidayat"
               width={120}
               height={120}

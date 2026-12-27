@@ -98,7 +98,7 @@ export const personJsonLd = {
   jobTitle: "Web Developer",
   description: DESCRIPTION,
   url: SITE_URL,
-  image: `${SITE_URL}/rangga-foto.jpg`,
+  image: `${SITE_URL}/rangga-foto.webp`,
   email: "mailto:ranggadanceyong@gmail.com",
   alumniOf: {
     "@type": "CollegeOrUniversity",
